@@ -20,22 +20,21 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <None Remove=".editorconfig"/>
+        <None Remove=".editorconfig" />
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="EFCore.BulkExtensions" Version="10.0.1"/>
+        <PackageReference Include="EFCore.BulkExtensions" Version="10.0.2" />
         <PackageReference Include="FlexLabs.EntityFrameworkCore.Upsert" Version="10.1.0" />
-        <PackageReference Include="log4net.Ext.Json" Version="3.0.3"/>
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12">
+        <PackageReference Include="log4net.Ext.Json" Version="3.0.3" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.Extensions.Logging.Log4Net.AspNetCore" Version="10.0.0"/>
-        <PackageReference Include="Nullinside.MySql.EntityFrameworkCore" Version="9.0.3"/>
-        <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
-        <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.21" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Log4Net.AspNetCore" Version="10.0.0" />
+        <PackageReference Include="Nullinside.MySql.EntityFrameworkCore" Version="9.0.3" />
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1" />
     </ItemGroup>
 
     <ItemGroup>
@@ -45,9 +44,9 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\nullinside-api\src\Nullinside.Api.Common.AspNetCore\Nullinside.Api.Common.AspNetCore.csproj"/>
-        <ProjectReference Include="..\nullinside-api\src\Nullinside.Api.Common\Nullinside.Api.Common.csproj"/>
-        <ProjectReference Include="..\nullinside-api\src\Nullinside.Api.Model\Nullinside.Api.Model.csproj"/>
+        <ProjectReference Include="..\nullinside-api\src\Nullinside.Api.Common.AspNetCore\Nullinside.Api.Common.AspNetCore.csproj" />
+        <ProjectReference Include="..\nullinside-api\src\Nullinside.Api.Common\Nullinside.Api.Common.csproj" />
+        <ProjectReference Include="..\nullinside-api\src\Nullinside.Api.Model\Nullinside.Api.Model.csproj" />
     </ItemGroup>
 
 </Project>
