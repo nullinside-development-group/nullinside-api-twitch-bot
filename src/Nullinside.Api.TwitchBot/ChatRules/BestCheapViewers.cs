@@ -39,7 +39,11 @@ public class BestCheapViewers : AChatRule {
     "real viewers",
     "viewers stream",
     "ai viewer",
-    "ai follower"
+    "ai follower",
+	"streamerbeat",
+	"clck.ru",
+	"stream_promotion_bot",
+	"stream_promotion"
   ];
 
   /// <inheritdoc />
@@ -58,13 +62,11 @@ public class BestCheapViewers : AChatRule {
     string normalized = string.Join(' ', message.Message.NormalizeToAscii().Trim().Split(" ").Where(s => !string.IsNullOrWhiteSpace(s)))
       .ToLowerInvariant();
 
-    foreach (string expected in Expected) {
-      if (normalized.Contains(expected, StringComparison.InvariantCultureIgnoreCase)) {
-        (string UserId, string Username)[] users = new[] { (message.UserId, message.Username) };
-        await BanAndLog(channelId, botProxy, users, "[Bot] Spam (Best Cheap Viewers)", db, stoppingToken)
-          .ConfigureAwait(false);
-        return false;
-      }
+    if (Expected.Any(phrase => normalized.Contains(phrase, StringComparison.InvariantCultureIgnoreCase))) {
+      (string UserId, string Username)[] users = new[] { (message.UserId, message.Username) };
+      await BanAndLog(channelId, botProxy, users, "[Bot] Spam (Best Cheap Viewers)", db, stoppingToken)
+        .ConfigureAwait(false);
+      return false;
     }
 
     return true;
