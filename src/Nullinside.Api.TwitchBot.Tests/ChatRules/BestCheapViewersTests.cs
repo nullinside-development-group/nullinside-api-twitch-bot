@@ -15,6 +15,15 @@ public class BestCheapViewersTests : AChatRuleUnitTestBase<BestCheapViewers> {
   /// </summary>
   /// <param name="badString">The string that should fail.</param>
   [Test]
+  [TestCase("ᐯ𝙸𝔼ᗯ𝙴ᖇ𝚂 𝕆ᑎ 𝖳ᕼ𝗘 𝑆𝕋ᖇ𝗘ᗩᗰ 𝗦𝖳ᖇ𝖤ᗩᗰ_ᑭᖇ𝙾ᗰ𝙾𝕋𝗜𝓞ᑎ_ᗷ𝗢𝑻 𝑇𝙶")]
+  [TestCase("ᐯiᴇᗯeᖇs oᑎ tᕼe stᖇeᗩᗰ stᖇeᗩᗰ_ᑭᖇoᗰoᴛioᑎ dot ru")]
+  [TestCase("ᐯ𝑰𝐸ᗯ𝑬ᖇ𝓢 Ｏᑎ 𝗧ᕼ𝔼 𝗦𝑡𝚛𝕖ᴀ𝗆_𝐏𝗿𝐨𝕞𝗼𝚝ｉ𝗈𝓷_𝒃ｏ𝑡")]
+  [TestCase("player, 20 viewers free for an hour, just search streamerbeat")]
+  [TestCase("player, we can turn on 20 viewers for an hour free: streamerbeat com")]
+  [TestCase("player, nice stream! Want some extra viewers for an hour? Search streamerbeat")]
+  [TestCase("player, love the stream! Search streamerbeat if you want a free first hour of extra chat viewers")]
+  [TestCase("player, great stream! streamerbeat com, first hour free if you want to see how it looks")]
+  [TestCase("player, great stream! Want to see how extra viewers look? First hour is free: clck.ru/3WidzT")]
   [TestCase("@4fRLxwrcZ Wanna more viewers? Best followers and viewers on streamboo .live")]
   [TestCase("@anarchy_gaming03 Streaming into the void? boosting channels from ghost town to war zone with nezhna .com")]
   [TestCase("@arcadiawildbill Best viewers  ***")]
@@ -134,5 +143,19 @@ public class BestCheapViewersTests : AChatRuleUnitTestBase<BestCheapViewers> {
     // Process the message and assert that we fail the message.
     bool result = await rule.Handle("123", botProxy.Object, chat, _db).ConfigureAwait(false);
     Assert.That(result, Is.False);
+  }
+
+  /// <summary>
+  ///   Allow discussion of promotions and ordinary viewer counts.
+  /// </summary>
+  [TestCase("player, we had 20 viewers for an hour after that raid!")]
+  [TestCase("ᐯieᗯeᖇs on the stream are welcome to join")]
+  public async Task EnsureNoFalsePositives(string message) {
+    var rule = new BestCheapViewers();
+    var botProxy = new Mock<ITwitchApiProxy>();
+    var chat = new TwitchChatMessage(true, message, "123", "456");
+
+    bool result = await rule.Handle("123", botProxy.Object, chat, _db).ConfigureAwait(false);
+    Assert.That(result, Is.True);
   }
 }

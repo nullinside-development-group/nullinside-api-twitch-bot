@@ -43,7 +43,12 @@ public class Discord : AChatRule {
     "disc0rd",
     "dls cord",
     "dis-cord",
-    "discord me"
+    "discord me",
+    "helps small streamers grow. if interested, add ",
+    "grow their audience, and take their channels to the next level. if you're interested, add ",
+    "d!sc....ord me",
+    "let's connect on dscord, mine is",
+    "i'd love to play with you sometime. send me a discord invite"
   ];
 
   /// <inheritdoc />
@@ -59,15 +64,13 @@ public class Discord : AChatRule {
     }
 
     // The number of spaces per message may chance, so normalize that and lowercase it for comparison.
-    string normalized = string.Join(' ', message.Message.NormalizeToAscii().Split(" ").Where(s => !string.IsNullOrWhiteSpace(s)))
+    string normalized = string.Join(' ', message.Message.NormalizeToAscii().Replace('’', '\'').Split(" ").Where(s => !string.IsNullOrWhiteSpace(s)))
       .ToLowerInvariant();
 
-    foreach (string phrase in _knownPhrases) {
-      if (normalized.Contains(phrase, StringComparison.InvariantCultureIgnoreCase)) {
-        await BanAndLog(channelId, botProxy, new[] { (message.UserId, message.Username) },
-          "[Bot] Spam (Discord Scammers)", db, stoppingToken).ConfigureAwait(false);
-        return false;
-      }
+    if (_knownPhrases.Any(phrase => normalized.Contains(phrase, StringComparison.InvariantCultureIgnoreCase))) {
+      await BanAndLog(channelId, botProxy, new[] { (message.UserId, message.Username) },
+        "[Bot] Spam (Discord Scammers)", db, stoppingToken).ConfigureAwait(false);
+      return false;
     }
 
     return true;

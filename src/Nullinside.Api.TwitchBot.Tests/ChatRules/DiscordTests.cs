@@ -15,6 +15,12 @@ public class DiscordTests : AChatRuleUnitTestBase<Discord> {
   /// </summary>
   /// <param name="badString">The string that should fail.</param>
   [Test]
+  [TestCase("D!sc....ord me 👉 player6")]
+  [TestCase("Hello dude, just dropping in real quick to show some love, nice game play, lets connect and play sometime later, let's connect on dscord, mine is   👉  player693")]
+  [TestCase("yoo Your stream looks really fun and entertaining I'd love to play with you sometime. Send me a Discord invite👉 player930      haha")]
+  [TestCase("I know someone who helps small streamers grow. If interested, add (player_66) on DC and say Williams sent you.")]
+  [TestCase("I know someone who helps small streamers grow. If interested, add PLAYER50 on Discord and say  Tuchel sent you.")]
+  [TestCase("I know someone who helps streamers improve their visibility, grow their audience, and take their channels to the next level. If you're interested, add PLAYER900 on Discord and tell him John sent you.")]
   [TestCase("Add me on Discord — maybe we create something special together  👉  janetscot")]
   [TestCase("Add me on DISCORD :    ghost_clude")]
   [TestCase("Add me on discord at mactobex")]
@@ -79,6 +85,11 @@ public class DiscordTests : AChatRuleUnitTestBase<Discord> {
   [Test]
   [TestCase("I've heard of the application discord before and it sounds great")]
   [TestCase("I was talking on my discord the other day")]
+  [TestCase("Can you send me a Discord invite?")]
+  [TestCase("Send me a Discord invite👉 player930")]
+  [TestCase("Add Alice on Discord and say Bob sent you.")]
+  [TestCase("I know someone who helps small streamers grow. Is there a Discord for that?")]
+  [TestCase("my discod is broken again")]
   public async Task EnsureNoFalsePositives(string message) {
     var rule = new Discord();
     var botProxy = new Mock<ITwitchApiProxy>();
